@@ -1,0 +1,226 @@
+/* ════════════════════════════════════════════════════════════════════
+   Shibuya — Firefox interface theme (matches WezTerm / SketchyBar)
+   Firefox 160. Overrides Firefox design-system tokens; needs
+   toolkit.legacyUserProfileCustomizations.stylesheets = true (user.js).
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Palette */
+  --sh-bg:        #1e0e17;
+  --sh-bg-deep:   #120810;
+  --sh-surface:   #2a1420;
+  --sh-hover:     #3a1424;
+  --sh-active:    #4a1a2e;
+  --sh-border:    #4a2433;
+  --sh-accent:    #e8466a;
+  --sh-accent-hi: #ff6f8c;
+  --sh-text:      #f3e6ea;
+  --sh-dim:       #a3808e;
+  --sh-link:      #e48ccb;
+  --sh-accent-a:  rgba(232, 70, 106, 0.18);
+
+  /* Core design-system tokens (used across the whole UI) */
+  --color-accent-primary: var(--sh-accent) !important;
+  --color-accent-primary-hover: var(--sh-accent-hi) !important;
+  --color-accent-primary-active: #c93556 !important;
+  --color-accent-primary-selected: var(--sh-accent) !important;
+  --focus-outline-color: var(--sh-accent) !important;
+  --link-color: var(--sh-link) !important;
+  --link-color-hover: #f0a9d9 !important;
+  --link-color-active: var(--sh-accent-hi) !important;
+  --text-color: var(--sh-text) !important;
+  --text-color-deemphasized: var(--sh-dim) !important;
+  --icon-color: var(--sh-text) !important;
+  --background-color-canvas: var(--sh-bg) !important;
+  --background-color-box: var(--sh-surface) !important;
+  --background-color-list-item-hover: var(--sh-hover) !important;
+  --border-color: var(--sh-border) !important;
+  --border-color-selected: var(--sh-accent) !important;
+  --border-color-interactive: var(--sh-border) !important;
+  --button-text-color-primary: var(--sh-bg-deep) !important;
+  --button-background-color: var(--sh-surface) !important;
+  --button-background-color-hover: var(--sh-hover) !important;
+  --button-background-color-active: var(--sh-active) !important;
+  --button-background-color-primary: var(--sh-accent) !important;
+  --button-background-color-primary-hover: var(--sh-accent-hi) !important;
+  --button-background-color-primary-active: #c93556 !important;
+  --button-background-color-ghost-hover: var(--sh-hover) !important;
+  --button-background-color-ghost-active: var(--sh-active) !important;
+  --button-background-color-toolbar-hover: var(--sh-hover) !important;
+  --button-background-color-toolbar-active: var(--sh-active) !important;
+
+  /* Toolbox / toolbars */
+  --toolbox-background-color: var(--sh-bg) !important;
+  --toolbox-background-color-inactive: var(--sh-bg-deep) !important;
+  --toolbox-text-color: var(--sh-text) !important;
+  --toolbox-text-color-inactive: var(--sh-dim) !important;
+  --toolbar-background-color: var(--sh-bg) !important;
+  --toolbar-text-color: var(--sh-text) !important;
+  --toolbarbutton-icon-fill: #e9c6d2 !important;
+  --toolbarbutton-icon-fill-attention: var(--sh-accent) !important;
+  --toolbarbutton-hover-background: var(--sh-hover) !important;
+  --toolbarbutton-active-background: var(--sh-active) !important;
+  --toolbarbutton-outline-color: var(--sh-accent) !important;
+  --tabs-navbar-separator-color: transparent !important;
+  --chrome-content-separator-color: var(--sh-bg-deep) !important;
+  --toolbarseparator-color: var(--sh-border) !important;
+
+  /* Address bar */
+  --urlbar-background-color: rgba(255, 255, 255, 0.05) !important;
+  --urlbar-background-color-focus: var(--sh-surface) !important;
+  --urlbar-box-background-color: var(--sh-hover) !important;
+  --urlbar-box-background-color-hover: var(--sh-active) !important;
+  --urlbar-box-background-color-focus: var(--sh-active) !important;
+  --urlbar-box-text-color: var(--sh-text) !important;
+  --toolbar-field-background-color: rgba(255, 255, 255, 0.05) !important;
+  --toolbar-field-background-color-focus: var(--sh-surface) !important;
+  --toolbar-field-text-color: var(--sh-text) !important;
+  --toolbar-field-focus-color: var(--sh-text) !important;
+  --toolbar-field-border-color: rgba(232, 70, 106, 0.25) !important;
+  --toolbar-field-border-color-focus: var(--sh-accent) !important;
+
+  /* Address-bar dropdown */
+  --urlbarview-background-color-hover: var(--sh-hover) !important;
+  --urlbarview-background-color-selected: var(--sh-accent-a) !important;
+  --urlbarview-text-color-selected: var(--sh-text) !important;
+  --urlbarview-text-color-action: var(--sh-link) !important;
+  --urlbarview-text-color-secondary: var(--sh-dim) !important;
+  --urlbarview-separator-color: var(--sh-border) !important;
+
+  /* Tabs */
+  --tab-text-color: var(--sh-dim) !important;
+  --tab-text-color-hover: var(--sh-text) !important;
+  --tab-text-color-selected: var(--sh-text) !important;
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: rgba(255, 255, 255, 0.04) !important;
+  --tab-background-color-selected: var(--sh-accent-a) !important;
+  --tab-border-color-selected: rgba(232, 70, 106, 0.55) !important;
+  --tab-icon-fill-loading: var(--sh-accent) !important;
+  --tab-attention-dot-color: var(--sh-accent) !important;
+
+  /* Popups, panels, menus (app menu, extensions, downloads, site info) */
+  --panel-background-color: var(--sh-surface) !important;
+  --panel-border-color: var(--sh-border) !important;
+  --panel-list-background-color: var(--sh-surface) !important;
+  --panel-list-border-color: var(--sh-border) !important;
+  --panel-list-text-color: var(--sh-text) !important;
+  --arrowpanel-background: var(--sh-surface) !important;
+  --arrowpanel-color: var(--sh-text) !important;
+  --arrowpanel-border-color: var(--sh-border) !important;
+  --menu-background-color: var(--sh-surface) !important;
+  --menu-color: var(--sh-text) !important;
+  --menu-border-color: var(--sh-border) !important;
+  --menuitem-hover-background-color: var(--sh-hover) !important;
+  --panel-item-hover-bgcolor: var(--sh-hover) !important;
+  --panel-item-active-bgcolor: var(--sh-active) !important;
+
+  /* Sidebar */
+  --sidebar-background-color: var(--sh-bg) !important;
+  --sidebar-text-color: var(--sh-text) !important;
+  --tabpanel-background-color: var(--sh-bg) !important;
+}
+
+/* ── Window & toolbars: solid plum (no native grey material) ── */
+:root #navigator-toolbox,
+:root #TabsToolbar,
+:root #titlebar,
+:root #nav-bar,
+:root #PersonalToolbar {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background-color: var(--sh-bg) !important;
+  background-image: none !important;
+  color: var(--sh-text) !important;
+}
+:root #tabbrowser-tabs { background-color: transparent !important; }
+:root:-moz-window-inactive :is(#navigator-toolbox, #TabsToolbar, #titlebar, #nav-bar, #PersonalToolbar) {
+  background-color: var(--sh-bg-deep) !important;
+}
+#nav-bar { border-top: none !important; box-shadow: none !important; }
+#tabbrowser-tabpanels, #browser, #sidebar-box, #sidebar-main { background-color: var(--sh-bg) !important; }
+
+/* ── Tabs ── */
+.tab-background:is([selected], [multiselected]) {
+  background: var(--sh-accent-a) !important;
+  box-shadow: 0 0 0 1px rgba(232, 70, 106, 0.55) !important;
+}
+.tabbrowser-tab:not([selected]):hover .tab-background {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+.tab-close-button:hover { background-color: var(--sh-hover) !important; }
+.tab-throbber[busy]::before, .tab-throbber[progress]::before { fill: var(--sh-accent) !important; }
+
+/* ── Address bar & dropdown ── */
+#urlbar-background {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(232, 70, 106, 0.25) !important;
+}
+#urlbar:is([focused], [open]) > #urlbar-background {
+  background-color: var(--sh-surface) !important;
+  border-color: var(--sh-accent) !important;
+  outline: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.urlbarView-url, .urlbarView-action { color: var(--sh-link) !important; }
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row-inner[selected] {
+  background-color: var(--sh-accent-a) !important;
+  color: var(--sh-text) !important;
+}
+.urlbarView-row:not([selected]) > .urlbarView-row-inner:hover { background-color: var(--sh-hover) !important; }
+.urlbarView-row[selected] .urlbarView-url { color: var(--sh-accent-hi) !important; }
+#urlbar ::selection {
+  background-color: rgba(232, 70, 106, 0.4) !important;
+  color: var(--sh-text) !important;
+}
+
+/* ── Panels & popup menus ── */
+panel, menupopup {
+  --panel-background: var(--sh-surface) !important;
+  --panel-color: var(--sh-text) !important;
+  --panel-border-color: var(--sh-border) !important;
+}
+.panel-subview-body, .panel-header, .panel-footer {
+  background-color: var(--sh-surface) !important;
+  color: var(--sh-text) !important;
+}
+.subviewbutton:not([disabled]):hover,
+menupopup > :is(menu, menuitem):not([disabled])[_moz-menuactive] {
+  background-color: var(--sh-hover) !important;
+  color: var(--sh-text) !important;
+}
+toolbarseparator, menuseparator { border-color: var(--sh-border) !important; }
+
+/* ── Toolbar buttons ── */
+toolbarbutton:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+  background-color: var(--sh-hover) !important;
+}
+toolbarbutton:is([open], [checked], :hover:active) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text) {
+  background-color: var(--sh-active) !important;
+}
+.toolbarbutton-badge { background-color: var(--sh-accent) !important; color: var(--sh-bg-deep) !important; }
+
+/* ── Find bar, notifications, tooltips, bookmarks bar ── */
+findbar, .findbar-container {
+  background-color: var(--sh-bg) !important;
+  color: var(--sh-text) !important;
+  border-top: 1px solid var(--sh-border) !important;
+}
+findbar input.findbar-textbox {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(232, 70, 106, 0.25) !important;
+  color: var(--sh-text) !important;
+}
+findbar input.findbar-textbox:focus { border-color: var(--sh-accent) !important; outline: none !important; }
+findbar input.findbar-textbox[status="notfound"] { background-color: rgba(255, 77, 94, 0.25) !important; }
+notification-message {
+  --message-bar-background-color: var(--sh-surface) !important;
+  --message-bar-text-color: var(--sh-text) !important;
+}
+tooltip {
+  appearance: none !important;
+  background-color: var(--sh-surface) !important;
+  color: var(--sh-text) !important;
+  border: 1px solid var(--sh-border) !important;
+}
+#PersonalToolbar .bookmark-item:hover { background-color: var(--sh-hover) !important; }

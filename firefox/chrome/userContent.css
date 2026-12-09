@@ -1,0 +1,44 @@
+/* Shibuya — Firefox built-in pages (new tab, Settings, Add-ons, Downloads, errors).
+   Websites are not affected. */
+
+/* Blank / new tab */
+@-moz-document url("chrome://browser/content/blanktab.html"), url("about:blank"), url-prefix("about:newtab"), url-prefix("about:home") {
+  html { background-color: #1e0e17 !important; color-scheme: dark !important; }
+  :root {
+    --newtab-background-color: #1e0e17 !important;
+    --newtab-background-color-secondary: #2a1420 !important;
+  }
+}
+
+/* Built-in Firefox pages */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons"),
+  url-prefix("about:downloads"), url-prefix("about:config"), url-prefix("about:privatebrowsing"),
+  url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:logins"),
+  url-prefix("about:profiles"), url-prefix("about:support"), url-prefix("about:welcome"),
+  url-prefix("about:firefoxview"), url-prefix("about:protections"), url-prefix("about:debugging") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: #1e0e17 !important;
+    --in-content-page-background: #1e0e17 !important;
+    --background-color-box: #2a1420 !important;
+    --in-content-box-background: #2a1420 !important;
+    --background-color-list-item-hover: #3a1424 !important;
+    --text-color: #f3e6ea !important;
+    --text-color-deemphasized: #a3808e !important;
+    --border-color: #4a2433 !important;
+    --color-accent-primary: #e8466a !important;
+    --color-accent-primary-hover: #ff6f8c !important;
+    --color-accent-primary-active: #c93556 !important;
+    --focus-outline-color: #e8466a !important;
+    --link-color: #e48ccb !important;
+    --link-color-hover: #f0a9d9 !important;
+    --button-background-color: #2a1420 !important;
+    --button-background-color-hover: #3a1424 !important;
+    --button-background-color-active: #4a1a2e !important;
+    --button-background-color-primary: #e8466a !important;
+    --button-background-color-primary-hover: #ff6f8c !important;
+    --button-text-color-primary: #120810 !important;
+  }
+  html, body { background-color: #1e0e17 !important; }
+  ::selection { background-color: rgba(232, 70, 106, 0.4) !important; }
+}

@@ -12,5 +12,13 @@ for f in "${FILES[@]}"; do
     echo "skip (missing): ~/$f"
   fi
 done
+prof=$(firefox_profile || true)
+if [[ -n "$prof" ]]; then
+  for f in "${FIREFOX_FILES[@]}"; do
+    [[ -f "$prof/$f" ]] && mkdir -p "firefox/$(dirname "$f")" && cp "$prof/$f" "firefox/$f"
+  done
+else
+  echo "skip: no Firefox profile found"
+fi
 brew bundle dump --file=Brewfile --force
 git status --short

@@ -16,3 +16,12 @@ FILES=(
   # Editors
   "Library/Application Support/Code/User/settings.json"
 )
+
+# Firefox theme: copied to/from the default Firefox profile (its folder name differs per Mac)
+FIREFOX_FILES=(user.js chrome/userChrome.css chrome/userContent.css)
+firefox_profile() {
+  local base="$HOME/Library/Application Support/Firefox"
+  local rel
+  rel=$(awk -F= '/^\[Install/{i=1} i&&/^Default=/{print $2; exit}' "$base/profiles.ini" 2>/dev/null)
+  [[ -n "$rel" && -d "$base/$rel" ]] && echo "$base/$rel"
+}
