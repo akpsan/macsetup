@@ -60,7 +60,7 @@
   --toolbarbutton-icon-fill-attention: var(--sh-accent) !important;
   --toolbarbutton-hover-background: var(--sh-hover) !important;
   --toolbarbutton-active-background: var(--sh-active) !important;
-  --toolbarbutton-outline-color: var(--sh-accent) !important;
+  --toolbarbutton-outline-color: transparent !important;
   --tabs-navbar-separator-color: transparent !important;
   --chrome-content-separator-color: var(--sh-bg-deep) !important;
   --toolbarseparator-color: var(--sh-border) !important;
@@ -118,7 +118,49 @@
   --sidebar-background-color: var(--sh-bg) !important;
   --sidebar-text-color: var(--sh-text) !important;
   --tabpanel-background-color: var(--sh-bg) !important;
+
+  /* Shape: near-square corners like SketchyBar (6px boxes, 4px inner items) */
+  --sh-r: 6px;
+  --sh-r-sm: 4px;
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: var(--sh-r-sm) !important;
+  --border-radius-medium: var(--sh-r) !important;
+  --border-radius-large: var(--sh-r) !important;
+  --border-radius-xlarge: var(--sh-r) !important;
+  --button-border-radius: var(--sh-r-sm) !important;
+  --toolbarbutton-border-radius: var(--sh-r-sm) !important;
+  --tab-border-radius: var(--sh-r) !important;
+  --urlbar-border-radius: var(--sh-r) !important;
+  --urlbarview-border-radius: var(--sh-r-sm) !important;
+  --panel-border-radius: var(--sh-r) !important;
+  --popup-border-radius: var(--sh-r) !important;
+  --panel-menuitem-border-radius: var(--sh-r-sm) !important;
+  --theme-arrowpanel-border-radius: var(--sh-r) !important;
+  --input-border-radius: var(--sh-r-sm) !important;
+  --input-search-border-radius: var(--sh-r-sm) !important;
+  --card-border-radius: var(--sh-r) !important;
+  --dialog-border-radius: var(--sh-r) !important;
+  --panel-list-border-radius: var(--sh-r) !important;
+  --panel-item-button-border-radius: var(--sh-r-sm) !important;
 }
+
+/* Shape fallbacks for elements that hard-code their radius */
+.tab-background { border-radius: var(--sh-r) !important; }
+#urlbar-background, #searchbar { border-radius: var(--sh-r) !important; }
+.urlbarView-row-inner { border-radius: var(--sh-r-sm) !important; }
+:is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text),
+.tab-close-button, #tabs-newtab-button > .toolbarbutton-icon,
+#urlbar :is(.urlbar-icon, .urlbar-page-action, #identity-box, #tracking-protection-icon-container, .searchmode-switcher) {
+  border-radius: var(--sh-r-sm) !important;
+}
+:is(toolbarbutton, .tab-close-button) { outline: none !important; }
+:is(toolbarbutton):focus-visible > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  outline: 1px solid var(--sh-accent) !important;
+}
+panel, menupopup, .panel-arrowcontent, .panel-viewstack { --panel-border-radius: var(--sh-r) !important; border-radius: var(--sh-r) !important; }
+.subviewbutton, menupopup > :is(menu, menuitem) { border-radius: var(--sh-r-sm) !important; }
+findbar input.findbar-textbox, findbar toolbarbutton { border-radius: var(--sh-r-sm) !important; }
+tooltip { border-radius: var(--sh-r-sm) !important; }
 
 /* ── Window & toolbars: solid plum (no native grey material) ── */
 :root #navigator-toolbox,

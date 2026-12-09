@@ -38,6 +38,15 @@
     --button-background-color-primary: #e8466a !important;
     --button-background-color-primary-hover: #ff6f8c !important;
     --button-text-color-primary: #120810 !important;
+    /* Shape: near-square corners like the rest of the setup */
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 6px !important;
+    --border-radius-large: 6px !important;
+    --border-radius-xlarge: 6px !important;
+    --button-border-radius: 4px !important;
+    --input-border-radius: 4px !important;
+    --card-border-radius: 6px !important;
+    --dialog-border-radius: 6px !important;
   }
   html, body { background-color: #1e0e17 !important; }
   ::selection { background-color: rgba(232, 70, 106, 0.4) !important; }
