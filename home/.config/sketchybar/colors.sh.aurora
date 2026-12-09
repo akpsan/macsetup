@@ -1,0 +1,16 @@
+#!/bin/bash
+# Palette: deep indigo bar, lavender outlines, soft white text
+export BAR_COLOR=0x00000000
+export ITEM_BORDER=0xb3c9b8ff
+export ITEM_BG=0xb32a1567   # boxes keep a translucent purple fill so text stays readable
+export TEXT=0xffeceaf7
+export TEXT_DIM=0x80eceaf7
+export TILE_ACTIVE_BG=0xffeceaf7
+export TILE_ACTIVE_FG=0xff2a1567
+export ACCENT=0xffb18cff
+export GREEN=0xff9ee6a0
+export YELLOW=0xfff5d98b
+export RED=0xffff8a9a
+export BLUE=0xff7fb8ff
+export POPUP_BG=0xf2221052
+export FONT="MesloLGS Nerd Font"

@@ -1,0 +1,159 @@
+-- WezTerm config: purple "Aurora" theme to match SketchyBar + AeroSpace setup
+local wezterm = require 'wezterm'
+local config = wezterm.config_builder()
+
+-- Font
+config.font = wezterm.font 'MesloLGS Nerd Font'
+config.font_size = 20.0
+config.adjust_window_size_when_changing_font_size = false -- let AeroSpace own the window size
+
+-- Window: no title bar (still resizable), translucent with blur, comfortable padding
+config.window_decorations = 'RESIZE'
+config.window_background_opacity = 0.86
+config.macos_window_background_blur = 30
+config.window_padding = { left = 14, right = 14, top = 12, bottom = 8 }
+config.native_macos_fullscreen_mode = false
+
+-- Tab bar styled like a tmux status line: path on the left, tabs centred,
+-- CPU / memory / Wi-Fi on the right. Always shown at the bottom.
+config.use_fancy_tab_bar = false
+config.tab_bar_at_bottom = true
+config.hide_tab_bar_if_only_one_tab = false
+config.show_new_tab_button_in_tab_bar = false
+config.tab_max_width = 24
+config.status_update_interval = 2000
+
+-- Colors (same palette as the Terminal "Aurora" profile)
+config.colors = {
+  background = '#140a2e',
+  foreground = '#e6e1f5',
+  cursor_bg = '#c9b8ff',
+  cursor_fg = '#140a2e',
+  cursor_border = '#c9b8ff',
+  selection_bg = '#4a2f8a',
+  selection_fg = '#ffffff',
+  ansi = { '#1a1033', '#e06c8a', '#7fd88f', '#e6c97a', '#6fa8ff', '#c38bff', '#6fd6e0', '#d9d4ee' },
+  brights = { '#5a4f7e', '#ff8fa8', '#a3f0b0', '#f5dc9b', '#9cc4ff', '#dcb3ff', '#9aeaf0', '#ffffff' },
+  tab_bar = {
+    background = 'rgba(0, 0, 0, 0)',
+    active_tab = { bg_color = '#c9b8ff', fg_color = '#140a2e', intensity = 'Bold' },
+    inactive_tab = { bg_color = 'rgba(0, 0, 0, 0)', fg_color = '#8f86b3' },
+    inactive_tab_hover = { bg_color = '#2a1567', fg_color = '#eceaf7' },
+  },
+}
+
+-- Cursor
+config.default_cursor_style = 'BlinkingBlock'
+config.cursor_blink_rate = 600
+
+-- Cmd+K: clear scrollback, then Ctrl+L so zsh redraws the prompt at the bottom
+config.keys = {
+  {
+    key = 'k',
+    mods = 'CMD',
+    action = wezterm.action.Multiple {
+      wezterm.action.ClearScrollback 'ScrollbackAndViewport',
+      wezterm.action.SendKey { key = 'l', mods = 'CTRL' },
+    },
+  },
+}
+
+-- ── Status line pieces ──────────────────────────────────────────────
+local C = {
+  dim = '#8f86b3', text = '#e6e1f5', accent = '#c9b8ff', box = '#2a1567',
+  blue = '#9cc4ff', green = '#a3f0b0', red = '#ff8fa8', bg = '#140a2e',
+}
+local ICON_DIR, ICON_CPU, ICON_MEM = '󰉋', '', '󰍛'
+local ICON_WIFI_ON, ICON_WIFI_OFF = '󰖩', '󰖪'
+
+local function basename(s) return (s or ''):gsub('(.*[/\\])(.*)', '%2') end
+
+-- Short tab name: the running program (zsh, nvim, ...).
+-- Works with both pane info (tab title event) and live pane objects.
+local function field(obj, key, method)
+  local ok, v = pcall(function() return obj[key] end)
+  if ok and v ~= nil then return v end
+  ok, v = pcall(function() return obj[method](obj) end)
+  if ok then return v end
+  return nil
+end
+local function tab_name(pane)
+  local path = field(pane, 'foreground_process_name', 'get_foreground_process_name') or ''
+  local proc = basename(path)
+  -- Version-named binaries (e.g. ~/.local/share/claude/versions/2.1.340): use the app's folder name
+  if proc:match('^%d[%d%.]*$') then
+    proc = path:match('([^/]+)/versions/[^/]+$') or proc
+  end
+  if proc == '' then proc = field(pane, 'title', 'get_title') or '' end
+  return proc
+end
+
+wezterm.on('format-tab-title', function(tab)
+  local label = ' ' .. (tab.tab_index + 1) .. ': ' .. tab_name(tab.active_pane) .. ' '
+  if tab.is_active then
+    return { { Background = { Color = C.accent } }, { Foreground = { Color = C.bg } },
+             { Attribute = { Intensity = 'Bold' } }, { Text = label } }
+  end
+  return { { Foreground = { Color = C.dim } }, { Text = label } }
+end)
+
+-- System stats, refreshed at most every 3 seconds
+local stats = { t = 0, cpu = '--', mem = '--', wifi = true }
+local ncpu = nil
+local function refresh_stats()
+  if os.time() - stats.t < 3 then return end
+  stats.t = os.time()
+  if not ncpu then
+    local ok, out = wezterm.run_child_process { 'sysctl', '-n', 'hw.ncpu' }
+    ncpu = ok and tonumber(out) or 8
+  end
+  local ok, out = wezterm.run_child_process { 'ps', '-A', '-o', '%cpu=' }
+  if ok then
+    local sum = 0
+    for v in out:gmatch('[%d%.]+') do sum = sum + tonumber(v) end
+    stats.cpu = string.format('%.1f%%', math.min(sum / ncpu, 100))
+  end
+  ok, out = wezterm.run_child_process { 'memory_pressure', '-Q' }
+  if ok then
+    local free = out:match('(%d+)%%')
+    if free then stats.mem = string.format('%d%%', 100 - tonumber(free)) end
+  end
+  ok, out = wezterm.run_child_process { 'networksetup', '-getairportpower', 'en0' }
+  if ok then stats.wifi = out:match('On') ~= nil end
+end
+
+wezterm.on('update-status', function(window, pane)
+  refresh_stats()
+
+  -- Left: current folder, shown relative to ~
+  local cwd = pane:get_current_working_dir()
+  local path = ''
+  if cwd then path = (type(cwd) == 'userdata' or type(cwd) == 'table') and (cwd.file_path or '') or tostring(cwd) end
+  path = path:gsub('^file://[^/]*', ''):gsub('^' .. wezterm.home_dir:gsub('%p', '%%%0'), '~'):gsub('/$', '')
+  if path == '' then path = '~' end
+  local left_text = ' ' .. ICON_DIR .. ' ' .. path .. ' '
+
+  -- Pad so the tabs sit in the middle of the bar
+  local tabs_w = 0
+  for _, t in ipairs(window:mux_window():tabs_with_info()) do
+    tabs_w = tabs_w + wezterm.column_width(' ' .. (t.index + 1) .. ': ' .. tab_name(t.tab:active_pane()) .. ' ')
+  end
+  local cols = window:active_tab():get_size().cols
+  local pad = math.max(1, math.floor((cols - tabs_w) / 2) - wezterm.column_width(left_text) - 1)
+
+  window:set_left_status(wezterm.format {
+    { Background = { Color = C.box } }, { Foreground = { Color = C.text } }, { Text = left_text },
+    'ResetAttributes', { Text = string.rep(' ', pad) },
+  })
+
+  window:set_right_status(wezterm.format {
+    { Foreground = { Color = C.blue } }, { Text = ICON_CPU .. ' ' .. stats.cpu .. '  ' },
+    { Foreground = { Color = C.dim } }, { Text = '│  ' },
+    { Foreground = { Color = C.green } }, { Text = ICON_MEM .. ' ' .. stats.mem .. '  ' },
+    { Foreground = { Color = C.dim } }, { Text = '│  ' },
+    { Foreground = { Color = stats.wifi and C.text or C.red } },
+    { Text = (stats.wifi and ICON_WIFI_ON .. ' on' or ICON_WIFI_OFF .. ' off') .. ' ' },
+  })
+end)
+
+return config

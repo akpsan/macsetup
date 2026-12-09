@@ -1,0 +1,8 @@
+# Apps installed outside Homebrew on this Mac (so `brew bundle dump` can't see them).
+# Maintained by hand; install.sh installs these too.
+cask "firefox"
+cask "google-chrome"
+cask "visual-studio-code"
+
+# VS Code extensions
+vscode "anthropic.claude-code"
