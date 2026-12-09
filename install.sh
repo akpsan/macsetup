@@ -44,16 +44,8 @@ defaults write com.apple.screencapture location "$HOME/Screenshots"
 # 5. Wallpaper
 osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$HOME/Wallpapers/shibuya-solid.png\"" || true
 
-# Firefox theme (Firefox must have been opened once so a profile exists)
-prof=$(firefox_profile || true)
-if [[ -n "$prof" ]]; then
-  for f in "${FIREFOX_FILES[@]}"; do
-    mkdir -p "$prof/$(dirname "$f")"; cp "firefox/$f" "$prof/$f"
-  done
-  echo "Firefox theme installed; restart Firefox."
-else
-  echo "Firefox theme skipped: open Firefox once, then re-run install.sh."
-fi
+# Firefox theme (creates the Firefox profile first if Firefox was never opened)
+./firefox/apply.sh || echo "Firefox theme skipped (see message above)."
 
 # 6. Start bar, borders and the window manager
 brew services restart sketchybar

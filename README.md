@@ -22,6 +22,14 @@ My macOS desktop setup: "Shibuya" theme (crimson/magenta on near-black).
 git add -A && git commit -m "Update dotfiles"
 ```
 
+## Firefox theme only
+
+```sh
+./firefox/apply.sh   # copies user.js + chrome/*.css into your default Firefox profile
+```
+
+Previous files are kept next to the new ones as `*.bak-<timestamp>`. Restart Firefox afterwards.
+
 ## Restore on a new Mac
 
 ```sh
