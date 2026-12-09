@@ -42,7 +42,7 @@ mkdir -p "$HOME/Screenshots"
 defaults write com.apple.screencapture location "$HOME/Screenshots"
 
 # 5. Wallpaper
-[[ -f "$HOME/Wallpapers/jjk-shibuya.jpg" ]] && osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$HOME/Wallpapers/jjk-shibuya.jpg\"" || true
+osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$HOME/Wallpapers/shibuya-solid.png\"" || true
 
 # 6. Start bar, borders and the window manager
 brew services restart sketchybar

@@ -12,6 +12,7 @@ FILES=(
   .config/borders
   .wezterm.lua
   .wezterm.lua.aurora
+  Wallpapers/shibuya-solid.png
   # Editors
   "Library/Application Support/Code/User/settings.json"
 )
